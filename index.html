@@ -1,0 +1,81 @@
+<style>
+    .nameeror,.emaileror,.numbereror{
+        display: none;
+        color: black;
+    }
+</style>
+
+
+
+
+<form >
+<input id="name" placeholder="name" >
+<span class="nameeror">Must Name</span> <br>
+
+<input id="email" placeholder="email" required>
+<span class="emaileror">Must Email</span> <br>
+
+<input id="number" placeholder="number" required>
+<span class="numbereror">Must Number</span> <br>
+
+<button id="submit">Submit</button>
+<form>
+
+
+    <script>
+        var btn=document.getElementById("submit")
+
+        btn.addEventListener("click",function(){
+            event.preventDefault()                        
+
+
+          var nameregex= /^[a-zA-Z]+$/
+          var emailregex= /^[a-zA-Z0-9]+@gmail\.com$/
+          var numberregex=/^\d{10}$/
+
+          var name=document.getElementById("name")
+          var email=document.getElementById("email")
+          var number=document.getElementById("number")
+
+          var nameeror=document.querySelector(".nameeror")
+          var emaileror=document.querySelector(".emaileror")
+          var numbereror=document.querySelector(".numbereror")
+
+
+          var valitate=true
+
+          if(nameregex.test(name.value)==false )
+             {
+                nameeror.style.display="inline"
+                valitate=false
+             }
+             else{
+                nameeror.style.display="none"
+             } 
+                
+        
+            if(emailregex.test(email.value)==false)
+             {
+                emaileror.style.display="inline"
+                 valitate=false
+             }
+             else{
+                emaileror.style.display="none"
+             } 
+                
+            
+            if(numberregex.test(number.value)==false)
+             {
+                numbereror.style.display="inline"
+                 valitate=false
+             }
+             else{
+                numbereror.style.display="none"
+             } 
+            
+                if(valitate==true){
+                    alert("form succesfully submited")
+                }
+            
+        })
+    </script>
